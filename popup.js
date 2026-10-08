@@ -1,4 +1,6 @@
 const extButton = document.getElementById("ext-button");
+let running = false;
+
 
 function setButtonStyle(button, isPressed) {
   if (isPressed) {
@@ -22,8 +24,6 @@ extButton.addEventListener("click", async () => {
   await chrome.storage.local.set({ isEnabled: newState });
   setButtonStyle(extButton, newState);
 
-  chrome.runtime.sendMessage({
-    action: "toggleState",
-    enabled: newState
-  });
+  running = !running;
+  chrome.runtime.sendMessage({ action: running ? "start" : "stop" });
 });
