@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Меняю цвета группам",
+  "version": "1.0",
+  "description": "Extension with a default side panel.",
+  "icons": {
+    "16": "images/icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["tabs",
+    "tabGroups",
+    "storage"],
+    "background": {
+        "service_worker": "background.js"
+    }
+}
