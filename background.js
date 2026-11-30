@@ -1,4 +1,6 @@
-const colors = ["grey","blue","red","yellow","green","orange","pink","purple","cyan"];
+const colors = [
+  "grey", "blue", "red", "yellow", "green", "orange", "pink", "purple", "cyan"
+];
 
 let timer = null;
 let dragged = false;
@@ -31,9 +33,23 @@ function stopColorChange() {
   timer = null;
 }
 
+async function restoreState() {
+  const { isEnabled } = await chrome.storage.local.get({isEnabled: false});
+  if (isEnabled) {
+    colorChange();
+  }
+  else {
+    stopColorChange();
+  }
+
+}
+
+
+chrome.runtime.onStartup.addListener(restoreState);
+chrome.runtime.onInstalled.addListener(restoreState);
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === "start")  colorChange();
   if (message.action === "stop")   stopColorChange();
-  // не реагируем на всё остальное — не сваливаемся в else
   sendResponse({ ok: true });
 });
